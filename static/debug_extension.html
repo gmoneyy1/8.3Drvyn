@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Extension Debug</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .debug-section {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .test-button {
+            background: #3b82f6;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        .test-button:hover {
+            background: #2563eb;
+        }
+        .result {
+            background: #f3f4f6;
+            padding: 10px;
+            border-radius: 4px;
+            margin: 10px 0;
+            font-family: monospace;
+            white-space: pre-wrap;
+        }
+        .success { color: #059669; }
+        .error { color: #dc2626; }
+        .info { color: #3b82f6; }
+    </style>
+</head>
+<body>
+    <h1>Extension Debug Tool</h1>
+    
+    <div class="debug-section">
+        <h2>1. Test Flask Server Connection</h2>
+        <p>Test if the Flask server is accessible from the browser.</p>
+        <button class="test-button" onclick="testFlaskConnection()">Test Flask Connection</button>
+        <div id="flaskResult" class="result"></div>
+    </div>
+
+    <div class="debug-section">
+        <h2>2. Test Extension Data Storage</h2>
+        <p>Simulate extension data being stored in localStorage.</p>
+        <button class="test-button" onclick="testLocalStorage()">Store Test Data</button>
+        <div id="localStorageResult" class="result"></div>
+    </div>
+
+    <div class="debug-section">
+        <h2>3. Test Extension Detection</h2>
+        <p>Check if the extension integration script can detect the data.</p>
+        <button class="test-button" onclick="testExtensionDetection()">Test Detection</button>
+        <div id="detectionResult" class="result"></div>
+    </div>
+
+    <div class="debug-section">
+        <h2>4. Manual Extension Test</h2>
+        <p>Instructions for testing the actual extension:</p>
+        <ol>
+            <li>Load the extension in Chrome (chrome://extensions/)</li>
+            <li>Click the extension icon</li>
+            <li>Click "Export Data"</li>
+            <li>Check the console for any errors</li>
+        </ol>
+        <div id="manualResult" class="result info">Ready for manual testing...</div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:5001';
+
+        async function testFlaskConnection() {
+            const resultDiv = document.getElementById('flaskResult');
+            resultDiv.innerHTML = 'Testing Flask connection...';
+            
+            try {
+                const response = await fetch(`${API_BASE}/api/extension/data`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        dailyStats: {
+                            'test.com': {
+                                timeSpent: 1000,
+                                category: 'work'
+                            }
+                        },
+                        harshness: 'normal',
+                        customDistractingSites: [],
+                        timestamp: Date.now()
+                    })
+                });
+
+                const result = await response.json();
+                if (result.success) {
+                    resultDiv.innerHTML = `<span class="success">✓ Flask server is accessible!</span>\nResponse: ${JSON.stringify(result, null, 2)}`;
+                } else {
+                    resultDiv.innerHTML = `<span class="error">✗ Flask server error:</span>\n${JSON.stringify(result, null, 2)}`;
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `<span class="error">✗ Connection failed:</span>\n${error.message}`;
+            }
+        }
+
+        function testLocalStorage() {
+            const resultDiv = document.getElementById('localStorageResult');
+            resultDiv.innerHTML = 'Storing test data in localStorage...';
+            
+            const testData = {
+                dailyStats: {
+                    'google.com': {
+                        timeSpent: 1800000,
+                        category: 'work'
+                    },
+                    'youtube.com': {
+                        timeSpent: 900000,
+                        category: 'distracting'
+                    }
+                },
+                harshness: 'normal',
+                customDistractingSites: ['youtube.com'],
+                timestamp: Date.now()
+            };
+
+            try {
+                localStorage.setItem('drvynExtensionData', JSON.stringify(testData));
+                resultDiv.innerHTML = `<span class="success">✓ Test data stored in localStorage!</span>\nData: ${JSON.stringify(testData, null, 2)}`;
+            } catch (error) {
+                resultDiv.innerHTML = `<span class="error">✗ Failed to store data:</span>\n${error.message}`;
+            }
+        }
+
+        function testExtensionDetection() {
+            const resultDiv = document.getElementById('detectionResult');
+            resultDiv.innerHTML = 'Testing extension detection...';
+            
+            try {
+                const storedData = localStorage.getItem('drvynExtensionData');
+                if (storedData) {
+                    const data = JSON.parse(storedData);
+                    resultDiv.innerHTML = `<span class="success">✓ Extension data detected!</span>\nData: ${JSON.stringify(data, null, 2)}`;
+                } else {
+                    resultDiv.innerHTML = `<span class="info">ℹ No extension data found in localStorage</span>`;
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `<span class="error">✗ Error reading localStorage:</span>\n${error.message}`;
+            }
+        }
+
+        // Auto-test on page load
+        window.addEventListener('load', () => {
+            console.log('Debug page loaded. Testing basic functionality...');
+            testFlaskConnection();
+        });
+    </script>
+</body>
+</html> 

@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drvyn - AI Productivity</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="brand">
+                    <div class="brand-logo">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <div class="brand-text">
+                        <h1>Drvyn</h1>
+                        <p>AI Productivity</p>
+                    </div>
+                </div>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="#dashboard" class="nav-item active" data-page="dashboard">
+                    <div class="nav-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    Dashboard
+                </a>
+                <a href="#chat" class="nav-item" data-page="chat">
+                    <div class="nav-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    Chat
+                </a>
+                <a href="#schedule" class="nav-item" data-page="schedule">
+                    <div class="nav-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    Schedule
+                </a>
+                <a href="#analytics" class="nav-item" data-page="analytics">
+                    <div class="nav-icon">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    Analytics
+                </a>
+                <a href="#settings" class="nav-item" data-page="settings">
+                    <div class="nav-icon">
+                        <i class="fas fa-cog"></i>
+                    </div>
+                    Settings
+                </a>
+            </nav>
+            
+            <div class="user-profile">
+                <div class="user-info">
+                    <div class="user-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="user-details">
+                        <h4>demo</h4>
+                        <p>user@example.com</p>
+                    </div>
+                </div>
+                <a href="#" class="sign-out">
+                    <i class="fas fa-sign-out-alt"></i>
+                    Sign Out
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="content-wrapper">
+                <!-- Dashboard Page -->
+                <div id="dashboard" class="page-container active">
+                    <div class="page-header">
+                        <h1 class="page-title">Welcome to Drvyn</h1>
+                        <p class="page-subtitle">Your AI-powered productivity companion</p>
+                    </div>
+                    
+                    <div class="dashboard-grid">
+                        <div class="dashboard-card">
+                            <div class="card-header">
+                                <span class="card-title">Quick Actions</span>
+                                <div class="card-icon">
+                                    <i class="fas fa-bolt"></i>
+                                </div>
+                            </div>
+                            <div class="card-value">Get Started</div>
+                            <div class="card-description">Begin your productive journey</div>
+                        </div>
+                        
+                        <div class="dashboard-card">
+                            <div class="card-header">
+                                <span class="card-title">Focus Score</span>
+                                <div class="card-icon">
+                                    <i class="fas fa-target"></i>
+                                </div>
+                            </div>
+                            <div class="card-value">85%</div>
+                            <div class="card-description">Your current focus level</div>
+                        </div>
+                        
+                        <div class="dashboard-card">
+                            <div class="card-header">
+                                <span class="card-title">Tasks Completed</span>
+                                <div class="card-icon">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                            </div>
+                            <div class="card-value">12</div>
+                            <div class="card-description">Today's achievements</div>
+                        </div>
+                        
+                        <div class="dashboard-card">
+                            <div class="card-header">
+                                <span class="card-title">Time Saved</span>
+                                <div class="card-icon">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                            </div>
+                            <div class="card-value">2.5h</div>
+                            <div class="card-description">Efficiency gains</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chat Page -->
+                <div id="chat" class="page-container">
+                    <div class="page-header">
+                        <h1 class="page-title">AI Assistant</h1>
+                        <p class="page-subtitle">Chat with your productivity companion</p>
+                    </div>
+                    
+                    <div class="chat-container">
+                        <div class="chat-messages" id="chatMessages">
+                            <!-- Messages will be dynamically added here -->
+                        </div>
+                        
+                        <div class="chat-input-container">
+                            <div class="chat-input-wrapper">
+                                <button class="chat-input-btn">
+                                    <i class="fas fa-paperclip"></i>
+                                </button>
+                                <div class="chat-input">
+                                    <input type="text" id="chatInput" placeholder="Ask me anything about productivity...">
+                                </div>
+                                <button class="chat-send-btn" id="sendBtn">
+                                    <i class="fas fa-paper-plane"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Schedule Page -->
+                <div id="schedule" class="page-container">
+                    <div class="page-header">
+                        <h1 class="page-title">Schedule</h1>
+                        <p class="page-subtitle">Manage your time and tasks</p>
+                    </div>
+                    
+                    <div class="calendar-container">
+                        <div id="calendar"></div>
+                    </div>
+                </div>
+
+                <!-- Analytics Page -->
+                <div id="analytics" class="page-container">
+                    <div class="page-header">
+                        <h1 class="page-title">Analytics</h1>
+                        <p class="page-subtitle">Track your productivity and focus patterns</p>
+                    </div>
+                    
+                    <div class="analytics-container">
+                        <div class="analytics-header">
+                            <div>
+                                <h2 class="analytics-title">Focus Analytics</h2>
+                                <p class="analytics-subtitle">Your productivity insights and trends</p>
+                            </div>
+                        </div>
+                        
+                        <div class="extension-notice" style="text-align: center; padding: 2rem; color: var(--text-secondary);">
+                            <i class="fas fa-chart-line" style="font-size: 3rem; margin-bottom: 1rem; opacity: 0.5;"></i>
+                            <h3>Export Extension Data</h3>
+                            <p>Click "Export" in your Drvyn extension to see your focus analytics here.</p>
+                        </div>
+                        
+                        <!-- Extension analytics will be dynamically added here -->
+                    </div>
+                </div>
+
+                <!-- Settings Page -->
+                <div id="settings" class="page-container">
+                    <div class="page-header">
+                        <h1 class="page-title">Settings</h1>
+                        <p class="page-subtitle">Customize your experience</p>
+                    </div>
+                    
+                    <div class="settings-container">
+                        <!-- General Settings -->
+                        <div class="setting-group">
+                            <h3 class="setting-title">General</h3>
+                            <p class="setting-description">Basic application preferences</p>
+                            
+                            <div class="setting-item">
+                                <label class="setting-label">
+                                    <span>Notifications</span>
+                                    <input type="checkbox" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                                <p class="setting-hint">Receive alerts for upcoming tasks</p>
+                            </div>
+                            
+                            <div class="setting-item">
+                                <label class="setting-label">
+                                    <span>Dark Mode</span>
+                                    <input type="checkbox">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                                <p class="setting-hint">Switch to dark theme</p>
+                            </div>
+                            
+                            <div class="setting-item">
+                                <label class="setting-label">
+                                    <span>Data Collection</span>
+                                    <input type="checkbox" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                                <p class="setting-hint">Allow analytics and usage data collection</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Extension Settings will be dynamically added here -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+        <div class="loading-spinner"></div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.js"></script>
+    <script src="{{ url_for('static', filename='main.js') }}"></script>
+    <script src="{{ url_for('static', filename='extension-integration.js') }}"></script>
+    <script src="{{ url_for('static', filename='test-extension-data.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>drvyn - Focus Tracker</title>
+    <style>
+        body {
+            width: 350px;
+            min-height: 400px;
+            margin: 0;
+            padding: 20px;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #34587D 0%, #759AAB 100%);
+            color: #EBEEF1;
+            box-sizing: border-box;
+        }
+        
+        * {
+            box-sizing: border-box;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .header h1 {
+            margin: 0;
+            font-size: 24px;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+        }
+        
+        .clock {
+            font-size: 14px;
+            font-weight: 500;
+            opacity: 0.8;
+            margin-top: 5px;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .stats-container {
+            background: rgba(235, 238, 241, 0.1);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(235, 238, 241, 0.1);
+        }
+        
+        .focus-score {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .focus-score h2 {
+            margin: 0;
+            font-size: 36px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #EBEEF1, #fff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .focus-score p {
+            margin: 5px 0;
+            opacity: 0.8;
+            font-size: 14px;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: #268B69;
+            transition: width 0.3s ease, background 0.3s ease;
+            border-radius: 4px;
+        }
+        
+        .time-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 12px;
+            background: rgba(235, 238, 241, 0.1);
+            border-radius: 8px;
+            transition: background 0.2s ease;
+        }
+        
+        .stat-item:hover {
+            background: rgba(235, 238, 241, 0.15);
+        }
+        
+        .stat-item h3 {
+            margin: 0;
+            font-size: 14px;
+            opacity: 0.8;
+            font-weight: 500;
+        }
+        
+        .stat-item p {
+            margin: 5px 0 0 0;
+            font-size: 18px;
+            font-weight: 600;
+        }
+        
+        .sites-container {
+            background: rgba(235, 238, 241, 0.1);
+            border-radius: 12px;
+            padding: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(235, 238, 241, 0.1);
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        
+        .sites-container h3 {
+            margin: 0 0 15px 0;
+            font-size: 16px;
+            font-weight: 600;
+        }
+        
+        .site-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(235, 238, 241, 0.1);
+            transition: background 0.2s ease;
+        }
+        
+        .site-item:last-child {
+            border-bottom: none;
+        }
+        
+        .site-item:hover {
+            background: rgba(235, 238, 241, 0.05);
+            border-radius: 6px;
+            margin: 0 -8px;
+            padding: 10px 8px;
+        }
+        
+        .site-domain {
+            font-size: 14px;
+            max-width: 200px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        
+        .site-time {
+            font-size: 14px;
+            font-weight: 600;
+            opacity: 0.9;
+        }
+        
+        .category-indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            margin-right: 10px;
+            display: inline-block;
+            flex-shrink: 0;
+        }
+        
+        .category-indicator.work {
+            background: #268B69;
+            box-shadow: 0 0 8px rgba(38, 139, 105, 0.4);
+        }
+        
+        .category-indicator.distracting {
+            background: #ff4444;
+            box-shadow: 0 0 8px rgba(255, 68, 68, 0.4);
+        }
+        
+        .category-indicator.shopping {
+            background: #759AAB;
+            box-shadow: 0 0 8px rgba(117, 154, 171, 0.4);
+        }
+        
+        .category-indicator.unknown {
+            background: #F5F5DC;
+            box-shadow: 0 0 8px rgba(245, 245, 220, 0.4);
+        }
+        
+        .buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .btn {
+            flex: 1;
+            padding: 12px 16px;
+            border: none;
+            border-radius: 8px;
+            background: rgba(235, 238, 241, 0.2);
+            color: #EBEEF1;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            border: 1px solid rgba(235, 238, 241, 0.1);
+        }
+        
+        .btn:hover {
+            background: rgba(235, 238, 241, 0.3);
+            transform: translateY(-1px);
+        }
+        
+        .btn:active {
+            transform: translateY(0);
+        }
+        
+        .btn.danger {
+            background: rgba(255, 68, 68, 0.2);
+            border-color: rgba(255, 68, 68, 0.3);
+        }
+        
+        .btn.danger:hover {
+            background: rgba(255, 68, 68, 0.3);
+        }
+        
+        /* Modal Styles */
+        .modal {
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(4px);
+        }
+        
+        .modal-content {
+            background: linear-gradient(135deg, #34587D 0%, #759AAB 100%);
+            margin: 5% auto;
+            padding: 0;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 400px;
+            max-height: 80vh;
+            color: #EBEEF1;
+            backdrop-filter: blur(10px);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid rgba(235, 238, 241, 0.1);
+        }
+        
+        .modal-header {
+            padding: 20px;
+            border-bottom: 1px solid rgba(235, 238, 241, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(235, 238, 241, 0.05);
+        }
+        
+        .modal-header h2 {
+            margin: 0;
+            font-size: 20px;
+            font-weight: 600;
+        }
+        
+        .close {
+            color: rgba(235, 238, 241, 0.7);
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            line-height: 1;
+            transition: color 0.2s ease;
+            padding: 4px;
+            border-radius: 4px;
+        }
+        
+        .close:hover {
+            color: #EBEEF1;
+            background: rgba(235, 238, 241, 0.1);
+        }
+        
+        .modal-body {
+            padding: 20px;
+            overflow-y: auto;
+            flex: 1;
+        }
+        
+        .setting-group {
+            margin-bottom: 25px;
+        }
+        
+        .setting-group h3 {
+            margin: 0 0 10px 0;
+            font-size: 16px;
+            font-weight: 600;
+        }
+        
+        .setting-group p {
+            margin: 0 0 20px 0;
+            opacity: 0.8;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+        
+        .setting-options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .setting-option {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            padding: 12px;
+            border-radius: 8px;
+            background: rgba(235, 238, 241, 0.1);
+            transition: all 0.2s ease;
+            border: 1px solid rgba(235, 238, 241, 0.1);
+        }
+        
+        .setting-option:hover {
+            background: rgba(235, 238, 241, 0.2);
+            transform: translateY(-1px);
+        }
+        
+        .setting-option input[type="radio"] {
+            margin-right: 12px;
+            transform: scale(1.2);
+            accent-color: #268B69;
+        }
+        
+        .option-content {
+            flex: 1;
+        }
+        
+        .option-title {
+            font-weight: 600;
+            margin-bottom: 4px;
+            font-size: 14px;
+        }
+        
+        .option-description {
+            font-size: 12px;
+            opacity: 0.8;
+            line-height: 1.3;
+        }
+        
+        /* Distracting Sites Styles */
+        .distracting-sites {
+            margin-top: 15px;
+        }
+        
+        .site-input-group {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+        
+        .site-input {
+            flex: 1;
+            padding: 10px 12px;
+            border: none;
+            border-radius: 6px;
+            background: rgba(235, 238, 241, 0.2);
+            color: #EBEEF1;
+            font-size: 14px;
+            border: 1px solid rgba(235, 238, 241, 0.1);
+            transition: all 0.2s ease;
+        }
+        
+        .site-input:focus {
+            outline: none;
+            background: rgba(235, 238, 241, 0.3);
+            border-color: #268B69;
+        }
+        
+        .site-input::placeholder {
+            color: rgba(235, 238, 241, 0.6);
+        }
+        
+        .btn-small {
+            padding: 10px 16px;
+            border: none;
+            border-radius: 6px;
+            background: rgba(235, 238, 241, 0.2);
+            color: #EBEEF1;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            border: 1px solid rgba(235, 238, 241, 0.1);
+        }
+        
+        .btn-small:hover {
+            background: rgba(235, 238, 241, 0.3);
+            transform: translateY(-1px);
+        }
+        
+        .sites-list {
+            max-height: 120px;
+            overflow-y: auto;
+            border-radius: 6px;
+        }
+        
+        .sites-list::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        .sites-list::-webkit-scrollbar-track {
+            background: rgba(235, 238, 241, 0.1);
+            border-radius: 3px;
+        }
+        
+        .sites-list::-webkit-scrollbar-thumb {
+            background: rgba(235, 238, 241, 0.3);
+            border-radius: 3px;
+        }
+        
+        .site-item-settings {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 12px;
+            margin-bottom: 4px;
+            background: rgba(235, 238, 241, 0.1);
+            border-radius: 6px;
+            font-size: 14px;
+            transition: all 0.2s ease;
+            border: 1px solid rgba(235, 238, 241, 0.05);
+        }
+        
+        .site-item-settings:hover {
+            background: rgba(235, 238, 241, 0.15);
+            transform: translateX(2px);
+        }
+        
+        .site-item-settings .site-domain {
+            flex: 1;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        
+        .remove-site {
+            background: none;
+            border: none;
+            color: rgba(235, 238, 241, 0.7);
+            cursor: pointer;
+            font-size: 16px;
+            padding: 4px;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all 0.2s ease;
+        }
+        
+        .remove-site:hover {
+            background: rgba(255, 68, 68, 0.2);
+            color: #ff4444;
+            transform: scale(1.1);
+        }
+        
+        /* Accessibility improvements */
+        .btn:focus,
+        .setting-option:focus-within,
+        .site-input:focus {
+            outline: 2px solid #268B69;
+            outline-offset: 2px;
+        }
+        
+        /* Loading states */
+        .loading {
+            opacity: 0.7;
+            pointer-events: none;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-height: 600px) {
+            .sites-container {
+                max-height: 150px;
+            }
+            
+            .modal-content {
+                max-height: 90vh;
+            }
+        }
+        
+        /* Animation for smooth transitions */
+        .site-item,
+        .stat-item,
+        .setting-option {
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        /* Custom scrollbar for the main container */
+        .sites-container::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        .sites-container::-webkit-scrollbar-track {
+            background: rgba(235, 238, 241, 0.1);
+            border-radius: 3px;
+        }
+        
+        .sites-container::-webkit-scrollbar-thumb {
+            background: rgba(235, 238, 241, 0.3);
+            border-radius: 3px;
+        }
+        
+        .sites-container::-webkit-scrollbar-thumb:hover {
+            background: rgba(235, 238, 241, 0.5);
+        }
+        
+        /* Error states */
+        .error {
+            color: #ff4444;
+            font-size: 12px;
+            margin-top: 4px;
+        }
+        
+        /* Success states */
+        .success {
+            color: #268B69;
+            font-size: 12px;
+            margin-top: 4px;
+        }
+        
+        /* Error container */
+        .error-container {
+            background: rgba(255, 68, 68, 0.1);
+            border: 1px solid rgba(255, 68, 68, 0.3);
+            border-radius: 8px;
+            margin: 10px 0;
+        }
+        
+        /* Loading states */
+        .loading {
+            opacity: 0.6;
+            pointer-events: none;
+            position: relative;
+        }
+        
+        .loading::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 20px;
+            height: 20px;
+            margin: -10px 0 0 -10px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-top: 2px solid #fff;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Retry button styles */
+        .retry-button {
+            background: rgba(38, 139, 105, 0.2);
+            border: 1px solid rgba(38, 139, 105, 0.3);
+            color: #268B69;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            margin-top: 10px;
+        }
+        
+        .retry-button:hover {
+            background: rgba(38, 139, 105, 0.3);
+            transform: translateY(-1px);
+        }
+        
+        /* Success/error states */
+        .success-message {
+            color: #268B69;
+            font-size: 12px;
+            margin-top: 4px;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .error-message {
+            color: #ff4444;
+            font-size: 12px;
+            margin-top: 4px;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>drvyn</h1>
+        <div class="clock" id="clock" aria-live="polite">--:--:-- --</div>
+    </div>
+    
+    <div class="stats-container">
+        <div class="focus-score">
+            <h2 id="focusScore" aria-label="Focus score percentage">0%</h2>
+            <p>Focus Score</p>
+            <div class="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </div>
+        
+        <div class="time-stats">
+            <div class="stat-item">
+                <h3>Work Time</h3>
+                <p id="workTime" aria-label="Time spent on work sites">0m</p>
+            </div>
+            <div class="stat-item">
+                <h3>Distractions</h3>
+                <p id="distractionTime" aria-label="Time spent on distracting sites">0m</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="sites-container">
+        <h3>Today's Activity</h3>
+        <div id="siteList" role="list" aria-label="List of visited sites today">
+            <div id="loadingIndicator" style="text-align: center; color: rgba(255,255,255,0.7); padding: 20px;">
+                Loading...
+            </div>
+        </div>
+    </div>
+    
+    <!-- Error boundary -->
+    <div id="errorBoundary" style="display: none;" class="error-container">
+        <div style="text-align: center; color: #ff4444; padding: 20px;">
+            <h4>Something went wrong</h4>
+            <p id="errorMessage">An error occurred while loading data.</p>
+            <button id="retryButton" class="btn" style="margin-top: 10px;">Retry</button>
+        </div>
+    </div>
+    
+    <div class="buttons">
+        <button class="btn danger" id="resetBtn" aria-label="Reset today's tracking data">
+            Reset Today
+        </button>
+        <button class="btn" id="settingsBtn" aria-label="Open settings">
+            Settings
+        </button>
+        <button class="btn" id="exportBtn" aria-label="Export data to website">
+            Export to Website
+        </button>
+    </div>
+    
+    <!-- Settings Modal -->
+    <div id="settingsModal" class="modal" style="display: none;" role="dialog" aria-labelledby="settingsTitle" aria-modal="true">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="settingsTitle">Settings</h2>
+                <span class="close" id="closeSettings" aria-label="Close settings">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="setting-group">
+                    <h3>Focus Level</h3>
+                    <p>Choose how strict you want drvyn to be when you visit distracting sites:</p>
+                    <div class="setting-options" role="radiogroup" aria-labelledby="focusLevelTitle">
+                        <label class="setting-option">
+                            <input type="radio" name="harshness" value="calm" id="calmMode" aria-describedby="calmDesc">
+                            <div class="option-content">
+                                <div class="option-title">🌱 Calm</div>
+                                <div class="option-description" id="calmDesc">Gentle reminders every minute on distracting sites</div>
+                            </div>
+                        </label>
+                        <label class="setting-option">
+                            <input type="radio" name="harshness" value="normal" id="normalMode" aria-describedby="normalDesc">
+                            <div class="option-content">
+                                <div class="option-title">⚖️ Normal</div>
+                                <div class="option-description" id="normalDesc">Shows confirmation before redirecting to drvyn.app</div>
+                            </div>
+                        </label>
+                        <label class="setting-option">
+                            <input type="radio" name="harshness" value="extreme" id="extremeMode" aria-describedby="extremeDesc">
+                            <div class="option-content">
+                                <div class="option-title">🔒 Extreme</div>
+                                <div class="option-description" id="extremeDesc">Instantly blocks distracting sites</div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="setting-group">
+                    <h3>Custom Distracting Sites</h3>
+                    <p>Add or remove sites that you find distracting:</p>
+                    <div class="distracting-sites">
+                        <div class="site-input-group">
+                            <input 
+                                type="text" 
+                                id="newSite" 
+                                placeholder="Enter domain (e.g., youtube.com)" 
+                                class="site-input"
+                                aria-label="Add new distracting site"
+                            >
+                            <button id="addSite" class="btn-small" aria-label="Add site to distracting list">
+                                Add
+                            </button>
+                        </div>
+                        <div id="distractingSitesList" class="sites-list" role="list" aria-label="Custom distracting sites">
+                            <!-- Sites will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+{
+  "manifest_version": 3,
+  "name": "drvyn",
+  "version": "1.1.0",
+  "description": "Track productivity by monitoring website usage with smart focus interventions",
+  "icons": {
+      "16": "drvyn-icon.png",
+      "32": "drvyn-icon.png",
+      "48": "drvyn-icon.png",
+      "128": "drvyn-icon.png"
+  },
+  
+  "permissions": [
+    "activeTab",
+    "tabs",
+    "storage",
+    "scripting"
+  ],
+  
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  
+  "background": {
+    "service_worker": "background.js"
+  },
+  
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "exclude_matches": ["*://localhost/*", "*://127.0.0.1/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  
+  "web_accessible_resources": [
+    {
+      "resources": ["drvyn-icon.png", "test-production.js"],
+      "matches": ["<all_urls>"]
+    }
+  ],
+  
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "drvyn - Focus Tracker"
+  },
+  
+  "web_accessible_resources": [
+    {
+      "resources": ["drvyn-icon.png"],
+      "matches": ["<all_urls>"]
+    }
+  ],
+  
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'; style-src 'self' 'unsafe-inline';"
+  }
+}

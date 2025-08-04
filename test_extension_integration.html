@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Extension Integration Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-section {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .test-button {
+            background: #3b82f6;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        .test-button:hover {
+            background: #2563eb;
+        }
+        .result {
+            background: #f3f4f6;
+            padding: 10px;
+            border-radius: 4px;
+            margin: 10px 0;
+            font-family: monospace;
+        }
+        .success { color: #059669; }
+        .error { color: #dc2626; }
+    </style>
+</head>
+<body>
+    <h1>Extension Integration Test</h1>
+    
+    <div class="test-section">
+        <h2>Test Extension Data</h2>
+        <p>This simulates extension data being sent to the server.</p>
+        <button class="test-button" onclick="testExtensionData()">Send Test Extension Data</button>
+        <div id="extensionDataResult" class="result"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>Test Analytics API</h2>
+        <p>Test the analytics endpoint after sending data.</p>
+        <button class="test-button" onclick="testAnalyticsAPI()">Get Analytics</button>
+        <div id="analyticsResult" class="result"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>Test Settings API</h2>
+        <p>Test updating extension settings.</p>
+        <button class="test-button" onclick="testSettingsAPI()">Update Settings</button>
+        <div id="settingsResult" class="result"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>Test LocalStorage Integration</h2>
+        <p>Test the localStorage integration that the extension uses.</p>
+        <button class="test-button" onclick="testLocalStorage()">Simulate Extension Export</button>
+        <div id="localStorageResult" class="result"></div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:5001';
+
+        async function testExtensionData() {
+            const resultDiv = document.getElementById('extensionDataResult');
+            resultDiv.innerHTML = 'Sending test data...';
+            
+            const testData = {
+                dailyStats: {
+                    'google.com': {
+                        timeSpent: 1800000, // 30 minutes
+                        category: 'work'
+                    },
+                    'youtube.com': {
+                        timeSpent: 900000, // 15 minutes
+                        category: 'distracting'
+                    },
+                    'github.com': {
+                        timeSpent: 2400000, // 40 minutes
+                        category: 'work'
+                    }
+                },
+                harshness: 'normal',
+                customDistractingSites: ['youtube.com', 'facebook.com'],
+                timestamp: Date.now()
+            };
+
+            try {
+                const response = await fetch(`${API_BASE}/api/extension/data`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(testData)
+                });
+
+                const result = await response.json();
+                resultDiv.innerHTML = `<span class="success">✓ Success!</span><br>Response: ${JSON.stringify(result, null, 2)}`;
+            } catch (error) {
+                resultDiv.innerHTML = `<span class="error">✗ Error:</span><br>${error.message}`;
+            }
+        }
+
+        async function testAnalyticsAPI() {
+            const resultDiv = document.getElementById('analyticsResult');
+            resultDiv.innerHTML = 'Fetching analytics...';
+            
+            try {
+                const response = await fetch(`${API_BASE}/api/extension/analytics`);
+                const result = await response.json();
+                resultDiv.innerHTML = `<span class="success">✓ Success!</span><br>Response: ${JSON.stringify(result, null, 2)}`;
+            } catch (error) {
+                resultDiv.innerHTML = `<span class="error">✗ Error:</span><br>${error.message}`;
+            }
+        }
+
+        async function testSettingsAPI() {
+            const resultDiv = document.getElementById('settingsResult');
+            resultDiv.innerHTML = 'Updating settings...';
+            
+            try {
+                const response = await fetch(`${API_BASE}/api/extension/settings`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        harshness: 'extreme',
+                        action: 'addDistractingSite',
+                        site: 'twitter.com'
+                    })
+                });
+
+                const result = await response.json();
+                resultDiv.innerHTML = `<span class="success">✓ Success!</span><br>Response: ${JSON.stringify(result, null, 2)}`;
+            } catch (error) {
+                resultDiv.innerHTML = `<span class="error">✗ Error:</span><br>${error.message}`;
+            }
+        }
+
+        function testLocalStorage() {
+            const resultDiv = document.getElementById('localStorageResult');
+            resultDiv.innerHTML = 'Simulating extension export...';
+            
+            const testData = {
+                dailyStats: {
+                    'stackoverflow.com': {
+                        timeSpent: 1200000, // 20 minutes
+                        category: 'work'
+                    },
+                    'reddit.com': {
+                        timeSpent: 600000, // 10 minutes
+                        category: 'distracting'
+                    }
+                },
+                harshness: 'calm',
+                customDistractingSites: ['reddit.com'],
+                timestamp: Date.now()
+            };
+
+            try {
+                // Simulate extension storing data in localStorage
+                localStorage.setItem('drvynExtensionData', JSON.stringify(testData));
+                resultDiv.innerHTML = `<span class="success">✓ Success!</span><br>Data stored in localStorage. Check the main app to see if it picks up this data.`;
+            } catch (error) {
+                resultDiv.innerHTML = `<span class="error">✗ Error:</span><br>${error.message}`;
+            }
+        }
+    </script>
+</body>
+</html> 

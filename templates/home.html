@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Drvyn</title>
+    <link rel="stylesheet" href="/static/css/home.css"/>
+    <link rel="icon" type="image/x-icon" href="/static/images/favicon.png">
+</head>
+<body>
+    <header class="header">
+        <div class="header-container">
+            <img src="/static/images/drvyn-logo-final.png" class="logo" alt="Drvyn Logo">
+        
+            <nav class="nav desktop-nav">
+                <a href="#features" class="nav-link">Features</a>
+                <a href="#testimonials" class="nav-link">Testimonials</a>
+                <a href="#faq" class="nav-link">FAQ</a>
+                <a href="https://buy.stripe.com/eVq4gs6sKaKa8Ki5bb9AA00" target="_blank" class="btn btn-primary">Pre-order</a>
+            </nav>
+            <button class="mobile-menu-button" onclick="toggleMenu()">☰</button>
+        </div>
+        
+        <nav class="mobile-nav" id="mobileNav">
+            <a href="#features" class="nav-link">Features</a>
+            <a href="#testimonials" class="nav-link">Testimonials</a>
+            <a href="#faq" class="nav-link">FAQ</a>
+            <a href="https://buy.stripe.com/eVq4gs6sKaKa8Ki5bb9AA00" target="_blank" class="btn btn-primary">Pre-order</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="container grid-2col">
+            <div class="hero-text">
+                <h1 class="hero-title">
+                    You've procrastinated<br />
+                    long enough.<br />
+                    <span class="highlight">Never again.</span>
+                </h1>
+                <p class="hero-subtitle">
+                    A proactive AI productivity assistant that makes sure your tasks get done. No more procrastination. No more excuses.
+                </p>
+                <a href="https://buy.stripe.com/eVq4gs6sKaKa8Ki5bb9AA00" target="_blank" class="btn btn-primary btn-lg">
+                Pre-order Now &rarr;
+                </a>
+                <div class="social-proof">
+                    <img src="/static/images/profile-1.png" alt="User 1" class="avatar" />
+                    <img src="/static/images/profile-2.png" alt="User 2" class="avatar" />
+                    <img src="/static/images/profile-3.png" alt="User 3" class="avatar" />
+                    <img src="/static/images/profile-4.jpeg" alt="User 4" class="avatar" />
+                    <span>134+ users helped</span>
+                </div>
+            </div>
+            <div class="hero-images">
+                <img src="/static/images/dashboard-interface.png" alt="Drvyn Dashboard Interface" class="main-image" />
+                <img src="/static/images/schedule-interface.png" alt="Drvyn Schedule Interface" class="overlay-image" />
+            </div>
+        </div>
+    </section>
+
+    <section id="features" class="section">
+        <div class="container text-center">
+            <h2>Productivity That Actually Works</h2>
+            <p>Stop letting tasks slip through the cracks. Drvyn doesn't just remind you—it makes sure you follow through.</p>
+            <div class="grid-3col features-grid">
+                <div class="card">
+                    <div class="icon target-icon"></div>
+                    <h3>Won't Let You Ignore Tasks</h3>
+                    <p>Persistent notifications that escalate until you take action on what matters.</p>
+                </div>
+                <div class="card">
+                    <div class="icon trending-icon"></div>
+                    <h3>Analytics</h3>
+                    <p>Visual progress tracking that motivates you to maintain momentum daily.</p>
+                </div>
+                <div class="card">
+                    <div class="icon check-icon"></div>
+                    <h3>Instant Task Management</h3>
+                    <p>Quick task creation, editing, and completion with smart prioritization.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="section">
+        <div class="container text-center">
+            <h2>But Wait, What Makes Us Different?</h2>
+            <p>We get it. You've tried productivity apps before. Here's why Drvyn is different.</p>
+            <div class="grid-2col objections-grid">
+                <div class="card">
+                    <div class="icon shield-icon"></div>
+                    <h3>Smart Scheduling</h3>
+                    <p>AI automatically schedules your tasks based on your availability and priorities. No more guessing when to tackle what.</p>
+                </div>
+                <div class="card">
+                    <div class="icon target-icon"></div>
+                    <h3>True Accountability</h3>
+                    <p>Persistent, escalating notifications that won't let you ignore important tasks. It's like having a personal coach who never gives up.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="testimonials" class="section">
+        <div class="container text-center">
+            <h2>Real Results from Real Users</h2>
+            <div class="grid-3col testimonials-grid">
+                <div class="card testimonial">
+                    <div class="stars">★★★★★</div>
+                    <p class="quote">
+                        "I used to write out to-do lists and just… never look at them again. Drvyn doesn't let you do that. The reminders are aggressive, yeah, but it's what I needed. It actually helps me start, which is the hardest part for me. Now my list is smaller at the end of the day, not bigger."
+                    </p>
+                    <div class="author">
+                        <img src="/static/images/profile-2.png" alt="Sarah Chen" class="avatar" />
+                        <div>
+                            <div class="name">Sarah Chen</div>
+                            <div class="role">NFT Developer</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card testimonial">
+                    <div class="stars">★★★★★</div>
+                    <p class="quote">
+                        "At first I thought it was too much — like, why is this app on my case all the time? But after a few days, I realized it was doing what I couldn't: holding me accountable. Now I get this weird satisfaction from checking things off because it feels like I beat the system. It's like having a slightly annoying, but effective, productivity buddy."
+                    </p>
+                    <div class="author">
+                        <img src="/static/images/profile-3.png" alt="James Lee" class="avatar" />
+                        <div>
+                            <div class="name">James Lee</div>
+                            <div class="role">Marketing Manager</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card testimonial">
+                    <div class="stars">★★★★★</div>
+                    <p class="quote">
+                        "Other apps are too easy to ignore. With Drvyn, if you don't do your task, it reminds you. Then it reminds you again. And again. It's annoying in the exact way that gets you to actually do stuff. I used to ignore my productivity apps. Drvyn doesn't ignore me back, and that's why it works."
+                    </p>
+                    <div class="author">
+                        <img src="/static/images/profile-4.jpeg" alt="Isaac Johnson" class="avatar" />
+                        <div>
+                            <div class="name">Isaac Johnson</div>
+                            <div class="role">Graduate Student</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq" class="section">
+        <div class="container text-center">
+            <h2>Frequently Asked Questions</h2>
+            <div class="faq-list">
+                <details>
+                    <summary>What makes Drvyn different from other productivity apps like Notion or Todoist?</summary>
+                    <p>Most apps just help you organize tasks, but they don't actually help you complete them. Drvyn actively pushes you to get things done through smart notifications and gentle pressure. It's the difference between having a filing cabinet and having a personal coach.</p>
+                </details>
+                <details>
+                    <summary>Will Drvyn actually force me to get things done?</summary>
+                    <p>It's more like gentle persistence than force. Think of it as a friend who won't let you make excuses. The app will keep reminding you about important tasks in increasingly creative ways until you either complete them or reschedule them properly.</p>
+                </details>
+                <details>
+                    <summary>Can I customize how aggressive the app is?</summary>
+                    <p>Absolutely. Everyone works differently, so you can adjust everything from notification frequency to 'do not disturb' hours. Some people want gentle nudges, others need tough love - Drvyn adapts to your style.</p>
+                </details>
+                <details>
+                    <summary>What happens if I don't check off a task?</summary>
+                    <p>The app gets more persistent (but never annoying). It might send a follow-up notification, suggest breaking the task into smaller pieces, or ask if you want to reschedule it. The goal is to help you succeed, not stress you out.</p>
+                </details>
+                <details>
+                    <summary>Will Drvyn slow down my device or drain battery?</summary>
+                    <p>No. Drvyn is built to be lightweight and efficient. Notifications are smart, not spammy — and the app only runs actively when needed.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <section class="section final-cta">
+        <div class="container text-center">
+            <h2>Procrastination Ends Now</h2>
+            <p>Join hundreds of users who've taken control of their productivity. Start using Drvyn today and transform how you work.</p>
+            <a href="https://buy.stripe.com/eVq4gs6sKaKa8Ki5bb9AA00" target="_blank" class="btn btn-primary btn-lg">
+                Pre-order Now &rarr;
+            </a>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <div class="footer-left">
+                <p>&copy; 2025 Drvyn. No rights reserved yet.</p>
+            </div>
+            <div class="footer-links">
+                <a href="/privacy" class="footer-link">Privacy Policy</a>
+                <a href="/terms" class="footer-link">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            const mobileNav = document.getElementById("mobileNav");
+            let state = mobileNav.style.display;
+
+            if (state == "flex") {
+                mobileNav.style.display = "none";
+            } else {
+                mobileNav.style.display = "flex";
+            }
+        }
+    </script>
+</body>
+</html>
